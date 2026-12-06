@@ -3,7 +3,7 @@ import os, io, re, time, json, uuid, sqlite3, secrets, struct, hashlib
 from flask import Flask, request, jsonify, send_file, g, abort, Response
 
 HASLO_ADMINA = "ZMIEN_MNIE"   # wpisz wlasne haslo (litery i cyfry)
-VERSION = "8"
+VERSION = "9"
 BASE = os.path.dirname(os.path.abspath(__file__))
 CAPES = os.path.join(BASE, "capes"); SEED = os.path.join(BASE, "seed")
 DB = os.path.join(BASE, "kolopa.db")
@@ -30,7 +30,8 @@ def init_db():
     CREATE TABLE IF NOT EXISTS catalog(id TEXT PRIMARY KEY, name TEXT NOT NULL, cat TEXT NOT NULL, license TEXT, source TEXT, type TEXT DEFAULT 'cape', file TEXT NOT NULL, added INTEGER, removed INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY, name TEXT, author TEXT, file TEXT NOT NULL, status TEXT NOT NULL, code TEXT, used_by TEXT, created INTEGER);
     """)
-    c.commit()
+    try: c.execute("ALTER TABLE catalog ADD COLUMN slot TEXT"); c.commit()
+    except sqlite3.OperationalError: pass
     # seed: nowe pliki z folderu seed/ trafiaja do katalogu (bez duplikatow i bez usunietych)
     if os.path.isdir(SEED):
         meta = {}
@@ -39,11 +40,14 @@ def init_db():
         for f in sorted(os.listdir(SEED)):
             if not f.endswith(".png"): continue
             cid = "ai-" + re.sub(r"[^a-z0-9]+", "-", f[:-4].lower()).strip("-")
-            if c.execute("SELECT 1 FROM catalog WHERE id=?", (cid,)).fetchone(): continue
+            m = meta.get(f, f[:-4].replace("_", " "))
+            if isinstance(m, str): m = {"name": m}
+            row = c.execute("SELECT 1 FROM catalog WHERE id=?", (cid,)).fetchone()
+            if row: continue
             data = open(os.path.join(SEED, f), "rb").read()
             fn = cid + ".png"; open(os.path.join(CAPES, fn), "wb").write(data)
-            c.execute("INSERT INTO catalog(id,name,cat,license,source,file,added) VALUES(?,?,?,?,?,?,?)",
-                      (cid, meta.get(f, f[:-4].replace("_", " ")), "ai", "own", "KOLOPA", fn, int(time.time())))
+            c.execute("INSERT INTO catalog(id,name,cat,license,source,type,slot,file,added) VALUES(?,?,?,?,?,?,?,?,?)",
+                      (cid, m["name"], "ai", "own", "KOLOPA", m.get("type", "cape"), m.get("slot"), fn, int(time.time())))
         c.commit()
     c.close()
 
@@ -67,13 +71,13 @@ def good_size(w, h):
     for bw, bh in ((64, 32), (22, 17), (46, 22)):
         if w % bw == 0 and w // bw == h // bh and h % bh == 0 and 1 <= w // bw <= 16: return True
     return False
-def read_png(field="file"):
+def read_png(field="file", allow64=False):
     f = request.files.get(field)
     if not f: abort(400, "Brak pliku")
     d = f.read()
     if len(d) > MAX_BYTES: abort(400, "Plik za duzy (max 200 KB)")
     s = png_size(d)
-    if not s or not good_size(*s): abort(400, "Zly PNG: dozwolone 64x32, 22x17, 46x22 (i wielokrotnosci)")
+    if not s or not (good_size(*s) or (allow64 and s == (64, 64))): abort(400, "Zly PNG: dozwolone 64x32, 22x17, 46x22 (i wielokrotnosci)")
     return d
 def nick_ok(n):
     if not re.fullmatch(r"[A-Za-z0-9_]{1,16}", n or ""): abort(400, "Zly nick (1-16 znakow: litery, cyfry, _)")
@@ -121,7 +125,7 @@ def cosmetics(nick):
 @app.get("/catalog")
 def catalog():
     rows = db().execute("SELECT * FROM catalog WHERE removed=0 ORDER BY cat, name").fetchall()
-    return jsonify(items=[dict(id=r["id"], name=r["name"], cat=r["cat"], license=r["license"], source=r["source"], type=r["type"], url="%s/catalog/%s.png" % (BASE_URL, r["id"])) for r in rows])
+    return jsonify(items=[dict(id=r["id"], name=r["name"], cat=r["cat"], license=r["license"], source=r["source"], type=r["type"], slot=r["slot"], url="%s/catalog/%s.png" % (BASE_URL, r["id"])) for r in rows])
 @app.get("/catalog/<cid>.png")
 def catalog_png(cid):
     r = db().execute("SELECT file FROM catalog WHERE id=? AND removed=0", (cid,)).fetchone()
@@ -168,12 +172,16 @@ def a_list():
     return txt([r["nick"] for r in rows]) if request.args.get("txt") else jsonify(nicks=[r["nick"] for r in rows])
 @app.post("/admin/catalog")
 def a_cat_add():
-    admin(); d = read_png(); name = clean(request.form.get("name")) or abort(400, "Brak nazwy")
+    admin(); slot = request.form.get("slot", "").strip().lower() or None
+    d = read_png(allow64=bool(slot)); name = clean(request.form.get("name")) or abort(400, "Brak nazwy")
+    typ = "clothes" if slot else "cape"
+    if slot and slot not in ("jacket", "pants", "hat", "shoes", "face", "gloves", "scarf", "back"): abort(400, "Zly slot")
+    if slot and png_size(d) != (64, 64): abort(400, "Ubranie musi miec 64x64")
     cat = "cc0" if request.form.get("cat", "ai").lower() in ("c", "cc0") else "ai"
     lic = request.form.get("license", "own" if cat == "ai" else ""); src = request.form.get("source", "")
     if cat == "cc0" and (lic.upper() != "CC0" or not src.startswith("http")): abort(400, "CC0 wymaga license=CC0 i linku source")
     cid = "%s-%s" % (cat, secrets.token_hex(3)); fn = cid + ".png"; open(os.path.join(CAPES, fn), "wb").write(d)
-    db().execute("INSERT INTO catalog(id,name,cat,license,source,file,added) VALUES(?,?,?,?,?,?,?)", (cid, name, cat, lic, src, fn, int(time.time()))); db().commit()
+    db().execute("INSERT INTO catalog(id,name,cat,license,source,type,slot,file,added) VALUES(?,?,?,?,?,?,?,?,?)", (cid, name, cat, lic, src, typ, slot, fn, int(time.time()))); db().commit()
     return jsonify(ok=True, id=cid)
 @app.get("/admin/catalog")
 def a_cat_list():

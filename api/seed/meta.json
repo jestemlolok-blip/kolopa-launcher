@@ -1,1 +1,125 @@
-{"Aurora.png": "Aurora", "Balwan.png": "Bałwan", "Czaszka.png": "Czaszka", "Diament.png": "Diament", "Kosmiczny_Kot.png": "Kosmiczny Kot", "Lawa.png": "Lawa", "Ocean.png": "Ocean", "Serce.png": "Serce", "Smocze_Luski.png": "Smocze Łuski", "Tygrys.png": "Tygrys", "Zachod_Slonca.png": "Zachód Słońca", "Zielony_Kod.png": "Zielony Kod", "Zwiedla_Roza.png": "🥀 Zwiędła róża"}
+{
+"Aurora.png": "Aurora",
+"Balwan.png": "Bałwan",
+"Czaszka.png": "Czaszka",
+"Diament.png": "Diament",
+"Kosmiczny_Kot.png": "Kosmiczny Kot",
+"Lawa.png": "Lawa",
+"Ocean.png": "Ocean",
+"Serce.png": "Serce",
+"Smocze_Luski.png": "Smocze Łuski",
+"Tygrys.png": "Tygrys",
+"Zachod_Slonca.png": "Zachód Słońca",
+"Zielony_Kod.png": "Zielony Kod",
+"Zwiedla_Roza.png": "🥀 Zwiędła róża",
+"ub_Czerwona_kurtka.png": {
+"name": "Czerwona kurtka",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Niebieska_bluza.png": {
+"name": "Niebieska bluza",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Czarny_plaszcz.png": {
+"name": "Czarny płaszcz",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Swiateczny_sweter.png": {
+"name": "Świąteczny sweter",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Rozowa_bluza.png": {
+"name": "Różowa bluza",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Kurtka_wojskowa.png": {
+"name": "Kurtka wojskowa",
+"type": "clothes",
+"slot": "jacket"
+},
+"ub_Jeansy.png": {
+"name": "Jeansy",
+"type": "clothes",
+"slot": "pants"
+},
+"ub_Czarne_spodnie.png": {
+"name": "Czarne spodnie",
+"type": "clothes",
+"slot": "pants"
+},
+"ub_Moro.png": {
+"name": "Moro",
+"type": "clothes",
+"slot": "pants"
+},
+"ub_Szorty.png": {
+"name": "Szorty",
+"type": "clothes",
+"slot": "pants"
+},
+"ub_Czapka_Mikolaja.png": {
+"name": "Czapka Mikołaja",
+"type": "clothes",
+"slot": "hat"
+},
+"ub_Czapka_z_daszkiem.png": {
+"name": "Czapka z daszkiem",
+"type": "clothes",
+"slot": "hat"
+},
+"ub_Korona.png": {
+"name": "Korona",
+"type": "clothes",
+"slot": "hat"
+},
+"ub_Opaska.png": {
+"name": "Opaska",
+"type": "clothes",
+"slot": "hat"
+},
+"ub_Czerwone_buty.png": {
+"name": "Czerwone buty",
+"type": "clothes",
+"slot": "shoes"
+},
+"ub_Biale_trampki.png": {
+"name": "Białe trampki",
+"type": "clothes",
+"slot": "shoes"
+},
+"ub_Czarne_buty.png": {
+"name": "Czarne buty",
+"type": "clothes",
+"slot": "shoes"
+},
+"ub_Okulary_przeciwsloneczne.png": {
+"name": "Okulary przeciwsłoneczne",
+"type": "clothes",
+"slot": "face"
+},
+"ub_Maseczka.png": {
+"name": "Maseczka",
+"type": "clothes",
+"slot": "face"
+},
+"ub_Rekawice.png": {
+"name": "Rękawice",
+"type": "clothes",
+"slot": "gloves"
+},
+"ub_Szalik.png": {
+"name": "Szalik",
+"type": "clothes",
+"slot": "scarf"
+},
+"ub_Plecak.png": {
+"name": "Plecak",
+"type": "clothes",
+"slot": "back"
+}
+}

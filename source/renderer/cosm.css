@@ -14,5 +14,6 @@
 #view-wardrobe.on{display:flex;flex-direction:column;gap:10px}
 #view-wardrobe .wardrobe{flex:1;min-height:0;height:auto}
 .wd-sw{justify-content:center;margin:0}
-#view-cos{display:none;flex:1;min-height:0;max-width:1180px;width:100%;margin:0 auto;height:auto;overflow:auto}
-#view-wardrobe.m-cos .wardrobe{display:none}#view-wardrobe.m-cos #view-cos{display:block}
+#view-cos{display:none;min-height:0;max-width:none;width:auto;margin:0;height:100%;overflow:auto}
+#view-wardrobe.m-cos .wpanel{display:none}#view-wardrobe.m-cos #view-cos{display:block}#view-wardrobe.m-cos .wardrobe{grid-template-columns:1fr 600px}
+.cs-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.cs-chips button{padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:#ffffff0a;font-size:13px}.cs-chips button.on{background:var(--accent);color:#fff}.cs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.cs-card canvas[data-k=c]{width:40px;height:80px}

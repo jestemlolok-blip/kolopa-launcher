@@ -6,8 +6,8 @@ let tab='ai',items=[],err='',sel=null,selImg=null;
 const W=10,H=16,PAL=['#000000','#ffffff','#e0204a','#ff9a1f','#ffd23f','#27e08a','#2b8bff','#9b5cff','#ff7ac8','#8b5a2b','#444444','#bbbbbb','#0b1d3a','#1c7a3a','#7a0f24','#37d6e8'];
 let grid=Array.from({length:H},()=>Array(W).fill(null)),col='#e0204a',tool='pen',mirror=false,hist=[];
 const wv=document.getElementById('view-wardrobe');
-const sec=document.createElement('div');sec.className='glass wide';sec.id='view-cos';wv.appendChild(sec);
-const sw=document.createElement('div');sw.className='wd-sw cs-tabs';sw.innerHTML='<button class="on" data-m="skin">Skiny</button><button data-m="cos">Kosmetyki</button>';wv.prepend(sw);
+const sec=document.createElement('div');sec.className='glass wide';sec.id='view-cos';(wv.querySelector('.wardrobe')||wv).appendChild(sec);
+const sw=document.createElement('div');sw.className='wd-sw cs-tabs';sw.innerHTML='<button class="on" data-m="skin">Skiny</button><button data-m="cos">Ubrania</button>';wv.prepend(sw);
 function mode(m){sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));wv.classList.toggle('m-cos',m==='cos');if(m==='cos'&&!items.length)load();else if(m==='skin')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
 sw.onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m)};
 const nick=()=>st.nick||($('#nameplate')?.textContent||'').trim()||'Gracz';
@@ -15,14 +15,43 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 async function img(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return createImageBitmap(await r.blob())}
 function face(cv,bmp,s=1){cv.width=10*s;cv.height=16*s;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const k=bmp.width/64;x.drawImage(bmp,k,k,10*k,16*k,0,0,cv.width,cv.height)}
 async function load(){err='';try{const r=await fetch(API+'/catalog');items=(await r.json()).items}catch(e){err='Serwer peleryn nie odpowiada. Sprawdź, czy API działa.'}render()}
-async function pick(it){sel=it;try{selImg=await img(it.url)}catch{selImg=null}st.cape=it.id;sv();render()}
+const ORDER=['pants','shoes','jacket','gloves','scarf','back','face','hat'];
+let worn=st.worn||{},base=null,lastOut=null,cat='all';
+const CHIPS=[['all','Wszystko'],['cape','Peleryny'],['jacket','Kurtki'],['pants','Spodnie'],['hat','Czapki'],['shoes','Buty'],['face','Twarz'],['gloves','Rękawice'],['acc','Dodatki']];
+const match=i=>cat==='all'||(cat==='cape'?i.type!=='clothes':cat==='acc'?(i.slot==='scarf'||i.slot==='back'):i.slot===cat);
+const loadEl=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+function mir(x,sx,sy,dx,dy,w,h){x.save();x.translate(dx+w,dy);x.scale(-1,1);x.drawImage(x.canvas,sx,sy,w,h,0,0,w,h);x.restore()}
+function legacy(x){const L=[[0,16,16,48],[40,16,32,48]];for(const [sx,sy,dx,dy] of L){
+ const f=[['top',4,0,4,4],['bottom',8,0,4,4],['right',0,4,4,12],['front',4,4,4,12],['left',8,4,4,12],['back',12,4,4,12]];
+ const sw={right:'left',left:'right'};
+ for(const [n,fx,fy,w,h] of f){const o=f.find(q=>q[0]===(sw[n]||n));x.save();x.translate(dx+fx+w,dy+fy);x.scale(-1,1);x.drawImage(x.canvas,sx+o[1],sy+o[2],w,h,0,0,w,h);x.restore()}}}
+async function applyOutfit(){
+ if(typeof current==='undefined'||!current||typeof tryOn!=='function'){return}
+ if(!base||current.data!==lastOut)base={data:current.data,model:current.model};
+ const bi=await loadEl(base.data);if(!bi)return;
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+ x.drawImage(bi,0,0,64,bi.height===32?32:64);if(bi.height===32)legacy(x);
+ for(const sl of ORDER){const id=worn[sl];const it=id&&items.find(i=>i.id===id);if(!it)continue;try{x.drawImage(await img(it.url),0,0)}catch(e){console.error('OVL '+e)}}
+ lastOut=c.toDataURL('image/png');tryOn(lastOut,base.model)}
+function thumb(cv,b){cv.width=16;cv.height=32;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+ x.fillStyle='#c68e6a';x.fillRect(4,0,8,8);x.fillStyle='#606c8c';for(const r of[[4,8,8,12],[0,8,4,12],[12,8,4,12],[4,20,4,12],[8,20,4,12]])x.fillRect(...r);
+ for(const [sx,sy,w,h,dx,dy] of[[40,8,8,8,4,0],[20,36,8,12,4,8],[44,36,4,12,0,8],[52,52,4,12,12,8],[4,36,4,12,4,20],[4,52,4,12,8,20]])x.drawImage(b,sx,sy,w,h,dx,dy,w,h)}
+async function useItem(it){
+ if(it.type==='clothes'){worn[it.slot]=worn[it.slot]===it.id?undefined:it.id;st.worn=worn;sv();await applyOutfit();render();return}
+ sel=it;try{selImg=await img(it.url)}catch{selImg=null}st.cape=it.id;sv();
+ for(const v of[typeof viewer!=='undefined'&&viewer,typeof viewer2!=='undefined'&&viewer2])if(v&&v.loadCape)try{v.loadCape(it.url)}catch{}
+ render()}
+async function takeOff(){worn={};st.worn={};sel=null;selImg=null;sv();for(const v of[typeof viewer!=='undefined'&&viewer,typeof viewer2!=='undefined'&&viewer2])if(v&&v.resetCape)try{v.resetCape()}catch{}
+ await applyOutfit();render()}
+async function pick(it){useItem(it)}
 function render(){
  const T=(k,n)=>`<button class="${tab===k?'on':''}" data-t="${k}">${n}</button>`;
  let body='';
  if(tab==='ai'||tab==='cc0'){
-  const l=items.filter(i=>i.cat===tab);
-  body=err?`<p class="cs-msg">${err}</p>`:`<div class="cs-wrap"><div class="cs-prev"><canvas id="csP" width="10" height="16"></canvas><p><b>${sel?esc(sel.name):'Wybierz pelerynę'}</b></p><small>${sel&&sel.cat==='cc0'?'CC0 · '+esc(sel.source||''):sel?'Własność KOLOPA':''}</small><br><button class="btn ghost" id="csTpl" ${sel?'':'disabled'}>Użyj w kreatorze</button></div>
-  <div class="cs-grid">${l.length?l.map(i=>`<button class="cs-card${sel&&sel.id===i.id?' on':''}" data-id="${i.id}"><canvas data-u="${i.url}"></canvas>${esc(i.name)}${i.cat==='cc0'?'<small>CC0</small>':''}</button>`).join(''):'<p class="cs-msg">Na razie pusto.</p>'}</div></div>`;
+  const l=items.filter(i=>i.cat===tab&&match(i)),on=i=>i.type==='clothes'?worn[i.slot]===i.id:sel&&sel.id===i.id;
+  body=err?`<p class="cs-msg">${err}</p>`:`<div class="cs-chips">${CHIPS.map(([k,n])=>`<button class="${cat===k?'on':''}" data-cat="${k}">${n}</button>`).join('')}</div>
+  <div class="cs-bar"><button class="btn ghost" id="csOff">Zdejmij wszystko</button><button class="btn ghost" id="csKeep">Zapisz skin w szafie</button><button class="btn ghost" id="csTpl" ${selImg?'':'disabled'}>Peleryna do kreatora</button></div>
+  <div class="cs-grid">${l.length?l.map(i=>`<button class="cs-card${on(i)?' on':''}" data-id="${i.id}"><canvas data-u="${i.url}" data-k="${i.type==='clothes'?'c':'p'}"></canvas>${esc(i.name)}${i.cat==='cc0'?'<small>CC0</small>':''}</button>`).join(''):'<p class="cs-msg">Na razie pusto.</p>'}</div>`;
  }else if(tab==='make'){
   body=`<div class="cs-ed"><canvas id="csE" width="${W*20}" height="${H*20}"></canvas><div class="cs-tools">
    <div class="cs-pal">${PAL.map(c=>`<i style="background:${c}" data-c="${c}"></i>`).join('')}</div>
@@ -39,9 +68,9 @@ function render(){
   <button class="btn" id="csRed">Odbierz pelerynę</button><div id="csRr" class="cs-msg"></div>
   <p class="cs-msg">Twoja obecna peleryna z serwera: <button class="btn ghost" id="csMine">Sprawdź</button></p><canvas id="csM" style="width:80px;height:128px;image-rendering:pixelated;display:none"></canvas></div>`;
  }
- sec.innerHTML=`<h2>Kosmetyki</h2><div class="cs-tabs">${T('ai','AI (KOLOPA)')}${T('cc0','CC0 · bez praw autorskich')}${T('make','Kreator peleryn')}${T('code','Mam kod')}</div>${body}`;
+ sec.innerHTML=`<h2>Ubrania</h2><div class="cs-tabs">${T('ai','AI')}${T('cc0','CC0 · bez praw autorskich')}${T('make','Kreator peleryn')}${T('code','Mam kod')}</div>${body}`;
  if(selImg&&$('#csP')){face($('#csP'),selImg,1)}
- sec.querySelectorAll('canvas[data-u]').forEach(async c=>{try{face(c,await img(c.dataset.u))}catch{}});
+ sec.querySelectorAll('canvas[data-u]').forEach(async c=>{try{const b=await img(c.dataset.u);c.dataset.k==='c'?thumb(c,b):face(c,b)}catch{}});
  if(tab==='make')draw();
 }
 function draw(){const c=$('#csE');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);for(let y=0;y<H;y++)for(let i=0;i<W;i++){if(grid[y][i]){x.fillStyle=grid[y][i];x.fillRect(i*20,y*20,20,20)}}x.strokeStyle='#ffffff18';for(let i=0;i<=W;i++){x.beginPath();x.moveTo(i*20,0);x.lineTo(i*20,H*20);x.stroke()}for(let j=0;j<=H;j++){x.beginPath();x.moveTo(0,j*20);x.lineTo(W*20,j*20);x.stroke()}}
@@ -58,6 +87,9 @@ function fromBmp(b){const c=document.createElement('canvas');c.width=b.width;c.h
 async function post(path,fd){const r=await fetch(API+path,{method:'POST',body:fd});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||('Błąd '+r.status));return j}
 sec.addEventListener('click',async e=>{
  const t=e.target.closest('button,i');if(!t)return;
+ if(t.dataset.cat){cat=t.dataset.cat;render();return}
+ if(t.id==='csOff'){takeOff();return}
+ if(t.id==='csKeep'){const w=document.getElementById('wSave');if(w)w.click();return}
  if(t.dataset.t){tab=t.dataset.t;render();if(tab==='cc0'||tab==='ai'){}return}
  if(t.dataset.id){pick(items.find(i=>i.id===t.dataset.id));return}
  if(t.id==='csTpl'&&selImg){fromBmp(selImg);tab='make';render();return}
