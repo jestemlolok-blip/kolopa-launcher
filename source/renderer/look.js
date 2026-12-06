@@ -78,3 +78,6 @@ document.querySelector('[data-view="settings"]').after(pill);
 pill.onclick=()=>{document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p===pill));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===sec))};
 ui();bind();apply();
 })();
+(async()=>{try{const i=await api.setupInfo(),v=document.getElementById('view-settings'),f=document.createElement('div');
+f.style.cssText='text-align:center;padding:18px 0 6px;color:var(--mute);font-size:13px;letter-spacing:.04em';
+f.innerHTML='KOLOPA LAUNCHER <b style="color:var(--accent)">v'+i.version+'</b> · Święta Edition';v.appendChild(f)}catch{}})();
