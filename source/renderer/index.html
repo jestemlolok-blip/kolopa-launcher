@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>KOLOPA LAUNCHER – Święta Edition</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://launchercontent.mojang.com https://mc-heads.net https://cdn.modrinth.com http://de3.bot-hosting.cloud:25882; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src data: https://fonts.gstatic.com; script-src 'self'; connect-src http://de3.bot-hosting.cloud:25882 https://api.audius.co https://itunes.apple.com https://www.googleapis.com https://www.youtube.com; frame-src https://www.youtube-nocookie.com; media-src 'self' blob: https:">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="cosm.css">
+<link rel="icon" href="img/icon.png">
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite" aria-label="Ładowanie KOLOPA LAUNCHER">
+  <div class="sp-glow" aria-hidden="true"></div>
+  <img src="img/icon.png" alt="" class="sp-icon">
+  <h1 class="sp-title">KOLOPA <span>LAUNCHER</span></h1>
+  <p class="sp-xmas">ŚWIĄTECZNA EDYCJA <span data-ico="tree" data-s="14" class="inl"></span></p>
+  <div class="sp-bar"><i id="spFill"></i></div>
+  <p class="sp-tip" id="spTip">Ładowanie…</p>
+</div>
+<div id="scene"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
+<canvas id="embers"></canvas>
+<canvas id="fx"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="garland" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+
+<header class="top">
+  <div class="brand"><span class="hat" aria-hidden="true"></span><img src="img/icon.png" alt="" class="logo"><b>KOLOPA</b><small>LAUNCHER</small></div>
+  <nav class="pills">
+    <button class="pill on" data-view="home">Dom</button>
+    <button class="pill" data-view="wardrobe">Przebieralnia</button>
+    <button class="pill" data-view="versions">Wersje</button>
+    <button class="pill" data-view="loaders">Loadery</button>
+    <button class="pill" data-view="plugins">Pluginy</button>
+    <button class="pill" data-view="servers">Serwery</button>
+    <button class="pill" data-view="news">Nowości</button>
+    <button class="pill" data-view="settings">Ustawienia</button>
+  </nav>
+  <button class="dcbtn" id="dcTop" type="button" title="Dołącz do Discorda KOLOPA LAUNCHER" aria-label="Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A17.6 17.6 0 0 0 15.9 3l-.2.4c1.6.4 2.3.9 3.1 1.5a12.8 12.8 0 0 0-5.2-1.3h-3.2c-1.8 0-3.6.5-5.3 1.3.8-.6 1.8-1.2 3.4-1.6L8.3 3a17.6 17.6 0 0 0-4.4 1.4C1.1 8.5.4 12.5.7 16.5a17.8 17.8 0 0 0 5.4 2.7l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3c3.4 1.6 7.1 1.6 10.5 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.8 17.8 0 0 0 5.4-2.7c.4-4.7-.7-8.7-3.1-12.1zM8.7 14c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></button>
+  <button class="chip" id="accountBtn"><img id="chipHead" alt=""><span><b id="chipName">Brak konta</b><small id="chipType">Dodaj konto</small></span></button>
+  <div class="winbtns">
+  <button data-win="min" class="wb min" aria-label="Minimalizuj" title="Minimalizuj"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8h8v2H2z"/></svg></button>
+  <button data-win="max" class="wb max" aria-label="Maksymalizuj" title="Maksymalizuj"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8v8H2V2zm2 3v3h4V5H4z"/></svg></button>
+  <button data-win="close" class="wb x" aria-label="Zamknij" title="Zamknij"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM7 1h2v2H7zM5 3h2v2H5zM3 5h2v2H3zM1 7h2v2H1z"/></svg></button>
+</div>
+</header>
+
+<main>
+<!-- DOM -->
+<section class="view on" id="view-home">
+  <div class="home">
+    <div class="stage" id="stage">
+      <canvas id="skin"></canvas>
+      <div class="floor"></div>
+      <div class="nameplate" id="nameplate">Gracz</div>
+    </div>
+    <div class="col">
+      <div class="glass play-panel">
+        <h1 class="wordmark" aria-label="ZAGRAJ"><span>Z</span><span>A</span><span>G</span><span>R</span><span>A</span><span>J</span></h1>
+        <p class="hello" id="hello"></p>
+        <div class="saved">
+          <span class="saved-h">Zapamiętane konta <em id="savedCount" class="badge"></em></span>
+          <div class="saved-list" id="savedList"></div>
+        </div>
+        <label class="field"><span>Wersja gry <em id="vbadge" class="badge"></em></span><select id="version"></select></label>
+        <button id="play" class="play"><b id="playLabel">GRAJ</b><small id="playSub"></small></button>
+        <div class="bar" id="bar"><i id="barFill"></i><em id="barLabel"></em></div>
+        <button class="link" id="goAdv">Zaawansowane ustawienia wersji</button>
+      </div>
+      <div class="tiles">
+        <div class="glass tile"><b id="stTime">0 min</b><small>czas gry</small></div>
+        <div class="glass tile"><b id="stLaunch">0</b><small>uruchomień</small></div>
+        <div class="glass tile"><b id="stVers">0</b><small>wersji na dysku</small></div>
+      </div>
+      <pre id="log" class="glass log" aria-live="polite"></pre>
+    </div>
+  </div>
+  <div class="xbottom">
+    <div class="xbanner glass" id="xbanner" aria-live="polite">
+      <div class="xb-title"><span class="xb-tree" data-ico="tree" data-s="34" aria-hidden="true"></span><b>WESOŁYCH ŚWIĄT!</b><span class="xb-tree" data-ico="gift" data-s="30" aria-hidden="true"></span></div>
+      <div class="xb-days"><strong id="xbDays">0</strong><small id="xbLabel">dni do Wigilii</small></div>
+    </div>
+    <div class="advent glass">
+      <div class="adv-head"><b><span data-ico="hat" data-s="16" class="inl"></span> Kalendarz adwentowy</b><small id="advInfo"></small></div>
+      <div class="adv-grid" id="advGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRZEBIERALNIA -->
+<section class="view" id="view-wardrobe">
+  <div class="wardrobe">
+    <div class="glass mirror" id="mirror">
+      <canvas id="skin2"></canvas>
+      <div class="spot" aria-hidden="true"></div>
+      <div class="mirror-bar">
+        <button class="chipf on" data-anim="idle">Stój</button>
+        <button class="chipf" data-anim="walk">Chodź</button>
+        <button class="chipf" data-anim="run">Biegnij</button>
+        <button class="chipf" data-anim="wave">Machaj</button>
+        <button class="chipf" data-anim="fly">Lataj</button>
+        <button class="chipf" id="spin" aria-pressed="false">Obracaj 360°</button>
+      </div>
+    </div>
+    <div class="glass wpanel">
+      <h2>Przebieralnia</h2>
+      <p class="hello">Zapisz skiny w szafie i załóż je jednym kliknięciem. Wybrany skin zapamiętujemy dla aktywnego konta.</p>
+      <div class="inline"><input type="text" id="wNick" maxlength="16" placeholder="Skin gracza, np. Notch"><button class="btn" id="wFetch">Pobierz</button></div>
+      <div class="inline">
+        <button class="btn ghost" id="wFile">Wgraj PNG</button>
+        <div class="seg" role="group" aria-label="Model postaci">
+          <button class="on" data-model="default">Steve</button><button data-model="slim">Alex</button>
+        </div>
+      </div>
+      <button class="btn" id="wSave">Zapisz obecny skin w szafie</button>
+      <div class="wgrid" id="wGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WERSJE -->
+<section class="view" id="view-versions">
+  <div class="glass wide">
+    <div class="tabs" id="vtabs">
+      <button class="tab on" data-tab="inst">Na tym komputerze</button>
+      <button class="tab" data-tab="all">Wszystkie wersje</button>
+      <button class="tab" data-tab="adv">Zaawansowane</button>
+    </div>
+    <div class="pane on" id="vp-inst"><div class="cards" id="instList"></div></div>
+    <div class="pane" id="vp-all">
+      <div class="filters">
+        <input type="text" id="vsearch" placeholder="Szukaj wersji, np. 1.21">
+        <button class="chipf on" data-f="release">Wydania</button>
+        <button class="chipf" data-f="snapshot">Snapshoty</button>
+        <button class="chipf" data-f="old">Beta / Alpha</button>
+      </div>
+      <div class="list" id="allList"></div>
+    </div>
+    <div class="pane" id="vp-adv">
+      <div class="form">
+        <label class="row"><span>Pamięć RAM <b id="ramVal"></b></span><input type="range" id="ram" min="1" step="1"></label>
+        <label class="row"><span>Automatycznie instaluj Javę <small>pobierana jednorazowo dla każdej wersji gry</small></span><input type="checkbox" class="sw" id="autoJava"></label>
+        <label class="row col"><span>Własna Java <small>puste = użyj automatycznej</small></span><input type="text" id="java" placeholder="np. C:\Program Files\Java\bin\javaw.exe"></label>
+        <label class="row col"><span>Argumenty JVM</span><input type="text" id="jvm" placeholder="-XX:+UseG1GC -Dfile.encoding=UTF-8"></label>
+        <div class="row"><span>Rozmiar okna gry</span><div class="duo"><input type="text" id="gw" inputmode="numeric"><i>×</i><input type="text" id="gh" inputmode="numeric"></div></div>
+        <label class="row"><span>Pełny ekran</span><input type="checkbox" class="sw" id="full"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOADERY -->
+<section class="view" id="view-loaders">
+  <div class="glass wide">
+    <h2>Loadery modów</h2>
+    <p class="hello">Wybierz loader i wersję gry – zainstalujemy profil, a potem znajdziesz go na liście wersji i w przycisku GRAJ.</p>
+    <div class="loaders" id="loaderPick">
+      <button class="ldr on" data-loader="fabric"><i style="--c:#dbd0b4">F</i><b>Fabric</b><small>lekki, szybkie aktualizacje</small></button>
+      <button class="ldr" data-loader="quilt"><i style="--c:#c796f9">Q</i><b>Quilt</b><small>zgodny z Fabric</small></button>
+      <button class="ldr" data-loader="forge"><i style="--c:#e0752c">F</i><b>Forge</b><small>klasyczne, duże mody</small></button>
+      <button class="ldr" data-loader="neoforge"><i style="--c:#f0a35a">N</i><b>NeoForge</b><small>nowoczesny Forge (1.20.1+)</small></button>
+    </div>
+    <div class="ldr-form">
+      <label class="field"><span>Wersja gry</span><select id="ldrMc"></select></label>
+      <label class="field"><span>Wersja loadera <em class="badge" id="ldrInfo"></em></span><select id="ldrVer"></select></label>
+      <button class="btn big" id="ldrInstall">Zainstaluj</button>
+    </div>
+    <h2>Zainstalowane profile</h2>
+    <div class="cards" id="ldrList"></div>
+  </div>
+</section>
+
+<!-- PLUGINY -->
+<section class="view" id="view-plugins">
+  <div class="glass wide">
+    <div class="tabs" id="ptabs">
+      <button class="tab on" data-ptab="browse">Przeglądaj (Modrinth)</button>
+      <button class="tab" data-ptab="mine">Zainstalowane <em class="badge" id="modCount">0</em></button>
+      <button class="tab" data-ptab="import">Wgraj paczkę</button>
+    </div>
+    <div class="pane on" id="pp-browse">
+      <div class="filters">
+        <input type="text" id="pq" placeholder="Szukaj pluginów, np. Sodium, JEI, minimapa">
+        <button class="chipf on" data-ptype="mod">Mody</button>
+        <button class="chipf" data-ptype="resourcepack">Paczki zasobów</button>
+      </div>
+      <p class="ctx" id="pctx"></p>
+      <div class="plist" id="plist"></div>
+    </div>
+    <div class="pane" id="pp-mine"><div class="plist" id="mlist"></div></div>
+    <div class="pane" id="pp-import">
+      <div class="dropbox">
+        <h3>Wgraj własną paczkę</h3>
+        <p>Obsługujemy modpacki <b>.mrpack</b> (Modrinth) i <b>.zip</b> z folderami <b>mods</b>, <b>config</b> itp., paczki zasobów <b>.zip</b> oraz pojedyncze mody <b>.jar</b>. Launcher sam rozpozna, co to jest, i wrzuci pliki do właściwych folderów.</p>
+        <button class="btn big" id="packPick" type="button">Wybierz plik…</button>
+      </div>
+      <div class="plist" id="packRes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERWERY -->
+<section class="view" id="view-servers">
+  <div class="glass wide">
+    <div class="filters">
+      <input type="text" id="srvName" placeholder="Nazwa serwera">
+      <input type="text" id="srvHost" placeholder="adres, np. mc.hypixel.net">
+      <button class="btn" id="srvAdd">Dodaj serwer</button>
+    </div>
+    <div class="cards" id="srvList"></div>
+    <div class="row"><span>Lista serwerów w grze<small>wysyła Twoje serwery do menu Multiplayer w Minecrafcie (kopia starej listy zostaje)</small></span><button class="btn ghost" id="srvSync" type="button">Wyślij do gry</button></div>
+    <h2>Singleplayer – Twoje światy</h2>
+    <p class="hello">„Graj” uruchamia grę i od razu wchodzi do świata (Minecraft 1.20+).</p>
+    <div class="plist" id="worldList"></div>
+  </div>
+</section>
+
+<!-- NOWOŚCI -->
+<section class="view" id="view-news"><div class="newsgrid" id="newsList"></div></section>
+
+<!-- USTAWIENIA -->
+<section class="view" id="view-settings">
+  <div class="glass wide">
+    <h2>Motyw</h2>
+    <div class="themes" id="themes"></div>
+    <label class="row"><span>Boost FPS <em class="badge beta">BETA</em><small>sprawdza komputer i dobiera RAM, parametry Javy oraz ustawienia grafiki; wyłącza limit klatek (VSync). Domyślnie wyłączone</small></span><input type="checkbox" class="sw" id="optBoost"></label>
+    <div class="row"><span>Analiza komputera<small>zobacz, co dobierze Boost FPS dla Twojego sprzętu</small></span><button class="btn ghost" id="boostCheck" type="button">Sprawdź</button></div>
+    <div class="boostinfo" id="boostInfo" hidden></div>
+    <label class="row"><span>Design KOLOPA w Minecrafcie <em class="badge beta">BETA</em><small>menu gry w stylu launchera: logo KOLOPA, pomarańczowe przyciski, fioletowa panorama i własne napisy (Minecraft 1.20.2+)</small></span><input type="checkbox" class="sw" id="optMc"></label>
+    <label class="row"><span>Latające iskry w tle</span><input type="checkbox" class="sw" id="optEmbers"></label>
+    <label class="row"><span>Ukryj launcher po starcie gry</span><input type="checkbox" class="sw" id="hide"></label>
+    <h2>Funkcje klienta w grze</h2>
+    <label class="row"><span>Funkcje klienta KOLOPA <small>przy każdym starcie launcher ustawia w grze opcje poniżej (zapis do options.txt)</small></span><input type="checkbox" class="sw" id="fxOn"></label>
+    <label class="row"><span>Pełna jasność <small>jak w nocy i w jaskiniach – wszystko widać</small></span><input type="checkbox" class="sw" id="fxFull"></label>
+    <label class="row"><span>Automatyczny sprint <small>przełącznik sprintu zamiast trzymania klawisza</small></span><input type="checkbox" class="sw" id="fxSprint"></label>
+    <label class="row"><span>Rozszerzone opisy przedmiotów <small>ID, wytrzymałość i NBT w podpowiedziach (jak F3+H)</small></span><input type="checkbox" class="sw" id="fxTip"></label>
+    <label class="row"><span>Wyłącz kołysanie kamery <small>mniej mdłości i płynniejszy obraz</small></span><input type="checkbox" class="sw" id="fxBob"></label>
+    <div class="row"><span>Pole widzenia (FOV) <small id="fxFovV"></small></span><input type="range" id="fxFov" min="60" max="110" step="1"></div>
+    <div class="row"><span>Zasięg renderowania <small>w chunkach</small></span><select id="fxRd"><option>6</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></div>
+    <h2>KOLOPA Client (Fabric)</h2>
+    <label class="row"><span>KOLOPA Client <small>mod Fabric: menu pod prawym Shiftem, zoom (C), moduły HUD, własny kursor. Przy starcie gry na Fabricu launcher sam pobiera najnowszą wersję klienta i Fabric API</small></span><input type="checkbox" class="sw" id="optClient"></label>
+    <div class="row"><span>Instalacja klienta <small id="clientInfo">sprawdzam…</small></span><div class="duo" style="display:flex;gap:8px;align-items:center"><select id="clientMc"></select><button class="btn" id="clientInstall" type="button">Zainstaluj / zaktualizuj</button></div></div>
+    <h2>Społeczność</h2>
+    <div class="row"><span>Discord KOLOPA LAUNCHER<small>pomoc, nowości, pomysły i luźne rozmowy</small></span><button class="btn dc" id="dcSet" type="button">Dołącz</button></div>
+    <h2>Skin</h2>
+    <div class="row"><span>Podgląd własnego skina <small>tylko w launcherze</small></span><button class="btn" id="pickSkin">Wybierz plik PNG</button></div>
+    <h2>Foldery gry</h2>
+    <div class="folders">
+      <button class="btn ghost" data-folder="">Główny</button>
+      <button class="btn ghost" data-folder="mods">Mody</button>
+      <button class="btn ghost" data-folder="resourcepacks">Paczki zasobów</button>
+      <button class="btn ghost" data-folder="saves">Światy</button>
+      <button class="btn ghost" data-folder="screenshots">Zrzuty ekranu</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="advModal" hidden>
+  <div class="sheet glass adv-sheet">
+    <header><h3 id="advTitle">Okienko</h3><button id="closeAdv" aria-label="Zamknij"><span data-ico="close" data-s="14"></span></button></header>
+    <div class="adv-gift" id="advIcon" aria-hidden="true"></div>
+    <p class="adv-kind" id="advKind"></p>
+    <p class="adv-text" id="advText"></p>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet glass">
+    <header><h3>Konta</h3><button id="closeModal" aria-label="Zamknij"><span data-ico="close" data-s="14"></span></button></header>
+    <p class="memo">Konta są zapamiętane na tym komputerze – wybierz jedno, aby się przełączyć.</p>
+    <ul id="accList"></ul>
+    <div class="tabs"><button class="tab on" data-mtab="ms">Microsoft</button><button class="tab" data-mtab="off">Bez licencji</button></div>
+    <div class="pane on" id="mt-ms">
+      <p>Zaloguj się kontem z kupionym Minecraftem Java. Hasła nie widzimy – logujesz się w oknie Microsoftu.</p>
+      <button class="btn ms" id="msLogin"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#f25022" d="M0 0h8.5v8.5H0z"/><path fill="#7fba00" d="M9.5 0H18v8.5H9.5z"/><path fill="#00a4ef" d="M0 9.5h8.5V18H0z"/><path fill="#ffb900" d="M9.5 9.5H18V18H9.5z"/></svg>Zaloguj przez Microsoft</button>
+    </div>
+    <div class="pane" id="mt-off">
+      <p>Tryb offline – do gry na serwerach bez weryfikacji i w LAN.</p>
+      <div class="inline"><input type="text" id="nick" maxlength="16" placeholder="Twój nick"><button class="btn" id="addOff">Dodaj</button></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</div>
+
+<button class="mbtn" id="musicBtn" aria-expanded="false" aria-controls="musicPanel" title="Muzyka"><span data-ico="note" data-s="14" class="inl"></span> Muzyka <span class="mb-net" id="mbNet" hidden data-ico="wifioff" data-s="14"></span></button>
+<div class="mpanel glass" id="musicPanel" data-state="loading" hidden>
+  <div class="mp-head"><b><span data-ico="note" data-s="16" class="inl"></span> Muzyka</b><button id="musicClose" aria-label="Zamknij"><span data-ico="close" data-s="14"></span></button></div>
+  <form class="mp-search" id="mpForm" autocomplete="off">
+    <input type="search" id="mpQ" placeholder="Szukaj piosenki lub wykonawcy…" maxlength="80" aria-label="Szukaj muzyki">
+    <button class="btn" id="mpGo" type="submit" aria-label="Szukaj"><span data-ico="search" data-s="14"></span></button>
+  </form>
+  <div class="mp-off" id="mpOff" role="status">
+    <span class="mp-offico" data-ico="wifioff" data-s="64"></span>
+    <b>Brak internetu</b>
+    <small>Muzyka jest pobierana z sieci. Gdy połączenie wróci, odtwarzacz włączy się sam.</small>
+  </div>
+  <div class="mp-msg" id="mpMsg" role="status"><b id="mpMsgT">Ładowanie muzyki…</b><small id="mpMsgS"></small><button class="btn ghost" id="mpRetry" hidden>Spróbuj ponownie</button></div>
+  <div class="mp-player" id="mpPlayer">
+    <div class="mp-video" id="mpVideo" hidden><div class="mp-vbox" id="mpVideoBox"></div></div>
+    <div class="mp-now"><b id="mpTitle">—</b><small id="mpSub"></small></div>
+    <div class="mp-bar"><i id="mpFill"></i></div>
+    <div class="mp-ctl">
+      <button class="btn ghost" id="mpPrev" aria-label="Poprzedni"><span data-ico="prev" data-s="14"></span></button>
+      <button class="btn" id="mpPlay" aria-label="Odtwórz / pauza"><span data-ico="play" data-s="14"></span></button>
+      <button class="btn ghost" id="mpNext" aria-label="Następny"><span data-ico="next" data-s="14"></span></button>
+      <input type="range" id="mpVol" min="0" max="100" value="60" aria-label="Głośność">
+    </div>
+    <div class="mp-tools"><button class="btn ghost" id="mpSleep" type="button">Sen: wył.</button></div>
+    <ul class="mp-list" id="mpList"></ul>
+  </div>
+  <div class="mp-row mp-linkrow"><input type="text" id="mpLink" placeholder="Wklej link do utworu z YouTube / YT Music" aria-label="Link do utworu"><button class="btn" id="mpLinkGo" type="button">Graj</button></div>
+</div>
+
+<script src="../node_modules/skinview3d/bundles/skinview3d.bundle.js"></script>
+<script src="icons.js"></script>
+<script src="art.js"></script>
+<script src="renderer.js"></script>
+<script src="anim.js"></script>
+<script src="look.js"></script>
+<script src="cosm.js"></script>
+</body>
+</html>

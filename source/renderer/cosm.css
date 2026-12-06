@@ -1,0 +1,13 @@
+.cs-tabs{display:flex;gap:6px;margin:10px 0}.cs-tabs button{padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:#ffffff0a}.cs-tabs button.on{background:var(--accent);color:#fff}
+.cs-wrap{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.cs-prev{text-align:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff08}
+.cs-prev canvas{width:160px;height:256px;image-rendering:pixelated;background:repeating-conic-gradient(#ffffff10 0 25%,#0000 0 50%) 0 0/16px 16px;border-radius:8px}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.cs-card{padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:#ffffff0a;text-align:center;font-size:12px}
+.cs-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent)}
+.cs-card canvas{width:50px;height:80px;image-rendering:pixelated;display:block;margin:0 auto 6px}.cs-card small{display:block;color:var(--mute)}
+.cs-ed{display:flex;gap:16px;flex-wrap:wrap}.cs-ed canvas{image-rendering:pixelated;border:1px solid var(--line);border-radius:8px;cursor:crosshair;background:repeating-conic-gradient(#ffffff14 0 25%,#0000 0 50%) 0 0/20px 20px}
+.cs-tools{display:flex;flex-direction:column;gap:8px;min-width:200px}.cs-tools .inline{display:flex;gap:6px;flex-wrap:wrap}
+.cs-pal{display:grid;grid-template-columns:repeat(8,22px);gap:4px}.cs-pal i{width:22px;height:22px;border-radius:5px;border:1px solid #fff3;cursor:pointer}
+.cs-id{font:700 30px var(--px,monospace);letter-spacing:.12em;color:var(--accent);margin:6px 0}
+.cs-msg{margin:10px 0;color:var(--mute)}.cs-box{display:flex;flex-direction:column;gap:10px;max-width:420px}

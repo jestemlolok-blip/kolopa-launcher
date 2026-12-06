@@ -1,0 +1,45 @@
+:root{--accent:#ff5148;--accent2:#2fd47a;--text:#f3efff;--mute:#a9a2cf;--line:#ffffff1f;--px:'Silkscreen',monospace;--ui:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{height:100vh;display:flex;flex-direction:column;font:500 14px var(--ui);color:var(--text);overflow:hidden;user-select:none;
+  background:radial-gradient(ellipse at 20% 0%,#4a1613 0%,transparent 55%),radial-gradient(ellipse at 100% 100%,#2a1250,transparent 60%),#0b0816}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.bar{-webkit-app-region:drag;display:flex;align-items:center;gap:10px;height:48px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+.bar .ico{width:24px;height:24px;image-rendering:pixelated}
+.bar b{font:700 15px var(--px);letter-spacing:.06em}.bar b span{color:var(--accent)}
+.bar em{font:400 10px var(--px);color:var(--mute);font-style:normal}
+.x{-webkit-app-region:no-drag;margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--mute);background:#ffffff0a;border:1px solid var(--line)}
+.x:hover{background:#e5384a;color:#fff}.x svg{width:11px;fill:currentColor;shape-rendering:crispEdges}
+main{flex:1;display:flex;min-height:0}
+aside{width:230px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:26px;border-right:1px solid var(--line);background:#0006}
+.hero{width:120px;height:120px;image-rendering:pixelated;filter:drop-shadow(0 8px 24px #ff514855);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.steps{list-style:none;padding:0;width:100%;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--mute);font-weight:700}
+.steps li::before{content:counter(s);width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:#ffffff12;font:700 11px var(--px)}
+.steps li.on{color:var(--text);background:#ffffff0d}.steps li.on::before{background:var(--accent);color:#fff}
+.steps li.done::before{content:'';background:#ff514833 linear-gradient(#0000,#0000);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+section{flex:1;position:relative;padding:34px 36px}
+.page{position:absolute;inset:34px 36px;display:none;flex-direction:column;gap:14px}
+.page.on{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+h1{font:700 26px var(--px);letter-spacing:.03em;text-shadow:0 3px #7a1210}
+p{color:var(--mute);line-height:1.55;max-width:420px}
+.nav{margin-top:auto;display:flex;justify-content:flex-end;gap:10px}
+.btn{height:42px;padding:0 24px;border-radius:11px;font-weight:800;color:#fff;background:var(--accent);box-shadow:inset 0 -4px 0 #0003,0 4px 0 #0005;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:active{transform:translateY(2px)}
+.btn.ghost{background:#ffffff12;color:var(--text);box-shadow:inset 0 -3px 0 #0004}
+.btn:focus-visible,.x:focus-visible,.opt input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.path{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:#0007;border:1px solid var(--line)}
+.path code{flex:1;font:600 12.5px ui-monospace,Consolas,monospace;color:var(--accent2);word-break:break-all;user-select:text}
+.opt{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:#ffffff0a;border:1px solid transparent;cursor:pointer}
+.opt:has(input:checked){border-color:#7ed95766;background:#7ed95712}
+.opt input{width:20px;height:20px;accent-color:var(--accent)}
+.opt span{display:flex;flex-direction:column}.opt small{color:var(--mute);font-size:12px}
+.pbar{height:18px;padding:3px;border-radius:5px;background:#07040f;border:2px solid #ffffff22}
+.pbar i{display:block;height:100%;width:0;transition:width .3s;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,#5fb83e 10px 20px);box-shadow:0 0 12px #7ed95799}
+.sub{font-size:12px}
+
+/* brak zaznaczania tekstu i przeciągania obrazków */
+*{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img,svg,canvas{-webkit-user-drag:none;user-drag:none;pointer-events:auto}

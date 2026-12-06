@@ -1,0 +1,122 @@
+/* KOLOPA – pakiet animacji 1.2.0 (dodatek do style.css; wyłączany przez „Zmniejsz animacje” w Windows) */
+@media (prefers-reduced-motion:no-preference){
+
+/* 1. Tło: dryfujące, kolorowe poświaty */
+body::before{content:"";position:fixed;inset:-25%;z-index:1;pointer-events:none;opacity:.5;
+  background:radial-gradient(38% 38% at 22% 28%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),
+             radial-gradient(34% 34% at 78% 72%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 70%),
+             radial-gradient(28% 28% at 60% 18%,#5df0a028,transparent 70%);
+  animation:kAurora 26s ease-in-out infinite alternate}
+@keyframes kAurora{0%{translate:0 0;rotate:0deg;scale:1}50%{translate:4% -3%;rotate:6deg;scale:1.08}100%{translate:-4% 3%;rotate:-5deg;scale:1.04}}
+
+/* 2. Wejście widoku i kolejne elementy jeden po drugim */
+.view.on{animation:kView .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes kView{from{opacity:0;translate:0 16px;scale:.985}}
+.view.on :is(.glass,.card,.tile,.wcard,.news,.theme){animation:kRise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 55ms + 60ms)}
+.view.on .card.sel{animation:kRise .6s cubic-bezier(.2,.8,.2,1) both,kSel 2.2s ease-in-out .8s infinite;animation-delay:calc(var(--d,0) * 55ms + 60ms),.8s}
+@keyframes kRise{from{opacity:0;translate:0 26px;scale:.96}}
+@keyframes kSel{50%{box-shadow:0 0 20px color-mix(in srgb,var(--accent) 50%,transparent)}}
+
+/* 3. Pasek zakładek: wpadanie po kolei, połysk na aktywnej, uniesienie po najechaniu */
+.pills .pill{animation:kDrop .6s cubic-bezier(.2,.9,.3,1.4) both}
+.pills .pill:nth-child(1){animation-delay:.05s}.pills .pill:nth-child(2){animation-delay:.10s}
+.pills .pill:nth-child(3){animation-delay:.15s}.pills .pill:nth-child(4){animation-delay:.20s}
+.pills .pill:nth-child(5){animation-delay:.25s}.pills .pill:nth-child(6){animation-delay:.30s}
+.pills .pill:nth-child(7){animation-delay:.35s}.pills .pill:nth-child(8){animation-delay:.40s}
+@keyframes kDrop{from{opacity:0;translate:0 -18px;scale:.8}}
+.pills .pill.on{background-size:220% 100%;animation:kDrop .6s cubic-bezier(.2,.9,.3,1.4) both,kShimmer 4s linear .7s infinite}
+@keyframes kShimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.pill:hover{translate:0 -2px}
+
+/* 4. Logo napis: przesuwający się blask */
+.brand b{background:linear-gradient(90deg,#fff 0%,var(--accent) 50%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kBrandText 6s linear infinite}
+@keyframes kBrandText{to{background-position:200% 0}}
+body.xmas .hat{animation:kHat 3s ease-in-out infinite;transform-origin:30% 90%}
+@keyframes kHat{50%{rotate:7deg}}
+
+/* 5. Napis ZAGRAJ: poświata */
+.wordmark{animation:kTextGlow 3.4s ease-in-out infinite}
+@keyframes kTextGlow{50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 70%,transparent))}}
+
+/* 6. Przycisk GRAJ: oddychanie, przelatujący połysk, reakcja na najechanie i kliknięcie */
+.play{animation:glow 2.6s ease-in-out infinite,kBreath 3.2s ease-in-out infinite}
+body.xmas .play{animation:glow 2.2s ease-in-out infinite,kBreath 3.2s ease-in-out infinite}
+.play:disabled{animation:none}
+@keyframes kBreath{50%{scale:1.025}}
+.play::after{animation:kShine 4.5s ease-in-out infinite}
+@keyframes kShine{0%,62%{left:-90px}100%{left:130%}}
+.play:hover{scale:1.03}
+.play:active{scale:.97}
+
+/* 7. Karty, kafelki, panele: uniesienie i podświetlenie po najechaniu */
+.glass,.card,.tile,.wcard,.news,.theme{transition:transform .18s,translate .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s,box-shadow .25s}
+.card:hover,.wcard:hover,.news:hover,.theme:hover{translate:0 -4px;box-shadow:0 14px 34px #0008,0 0 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+.glass{background-image:radial-gradient(240px circle at var(--gx,50%) var(--gy,-60%),#ffffff12,transparent 70%)}
+
+/* 8. Kafelki statystyk, plakietki, awatar konta */
+.tile b{animation:kNum 3.2s ease-in-out infinite}
+@keyframes kNum{50%{text-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent)}}
+.badge{display:inline-block;animation:kBadge 3s ease-in-out infinite}
+@keyframes kBadge{50%{scale:1.08}}
+.chip img{animation:kRing 3.4s ease-out infinite}
+@keyframes kRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.chip{transition:translate .2s,filter .2s}
+.chip:hover{translate:0 -2px;filter:brightness(1.1)}
+
+/* 9. Podłoga pod postacią */
+.floor{animation:kFloor 4s ease-in-out infinite}
+@keyframes kFloor{50%{scale:1.12;opacity:.7}}
+
+/* 10. Przyciski okna i Discord */
+.wb svg{transition:scale .2s,rotate .3s}
+.wb:hover svg{scale:1.25}
+.wb.x:hover svg{rotate:90deg}
+.dcbtn{animation:kWiggle 5s ease-in-out infinite}
+@keyframes kWiggle{0%,86%,100%{rotate:0deg}89%{rotate:-12deg}92%{rotate:10deg}95%{rotate:-6deg}98%{rotate:3deg}}
+.dcbtn:hover{scale:1.12}
+
+/* 11. Pasek postępu: przesuwający się błysk */
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff66 50%,transparent 70%);background-size:200% 100%;animation:kSweep 1.3s linear infinite}
+@keyframes kSweep{from{background-position:200% 0}to{background-position:-100% 0}}
+
+/* 12. Powiadomienia, przełączniki, pola formularzy */
+#toast.on{animation:kToast .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes kToast{from{scale:.8}60%{scale:1.06}}
+.sw::after{transition:.28s cubic-bezier(.3,1.6,.5,1)}
+.sw:checked::after{box-shadow:0 0 10px var(--accent)}
+select,input:not([type=checkbox]):not([type=range]){transition:box-shadow .2s,border-color .2s}
+select:focus,input:not([type=checkbox]):not([type=range]):focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn:hover{translate:0 -2px}.btn:active{scale:.96}
+
+}
+
+/* ===== 1.2.0: PRZEBIERALNIA ===== */
+@media (prefers-reduced-motion:no-preference){
+/* lustro: reflektor, postać wjeżdża i unosi się */
+.mirror .spot{animation:kSpot 5s ease-in-out infinite}
+@keyframes kSpot{50%{opacity:.65;scale:1.15}}
+.view.on #skin2{animation:kMirrorIn .9s cubic-bezier(.2,.9,.3,1.2) both,kHover 5s ease-in-out .9s infinite}
+@keyframes kMirrorIn{from{opacity:0;scale:.8;rotate:-6deg;translate:0 24px}}
+@keyframes kHover{50%{translate:0 -6px}}
+
+/* przyciski animacji pod lustrem: wskakują po kolei, aktywny świeci */
+.view.on .mirror-bar .chipf{animation:kChip .5s cubic-bezier(.2,.9,.3,1.5) both}
+.view.on .mirror-bar .chipf:nth-child(1){animation-delay:.35s}.view.on .mirror-bar .chipf:nth-child(2){animation-delay:.42s}
+.view.on .mirror-bar .chipf:nth-child(3){animation-delay:.49s}.view.on .mirror-bar .chipf:nth-child(4){animation-delay:.56s}
+.view.on .mirror-bar .chipf:nth-child(5){animation-delay:.63s}.view.on .mirror-bar .chipf:nth-child(6){animation-delay:.70s}
+.view.on .mirror-bar .chipf.on{animation:kChip .5s cubic-bezier(.2,.9,.3,1.5) both,kSel 2.4s ease-in-out 1.2s infinite}
+@keyframes kChip{from{opacity:0;scale:.5;translate:0 10px}}
+.mirror-bar .chipf{transition:transform .18s,translate .2s,scale .2s,background-color .2s,border-color .2s,box-shadow .25s}
+.mirror-bar .chipf:hover{translate:0 -3px}.mirror-bar .chipf:active{scale:.93}
+
+/* panel szafy: nagłówek z rosnącą kreską, karty skinów */
+.wpanel h2{position:relative;padding-bottom:8px}
+.wpanel h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:kUnder .9s .3s ease-out forwards}
+@keyframes kUnder{to{width:72px}}
+.view.on .wcard.on{animation:kRise .6s cubic-bezier(.2,.8,.2,1) both,kSel 2.2s ease-in-out .8s infinite;animation-delay:calc(var(--d,0) * 55ms + 60ms),.8s}
+.wcard:hover{scale:1.04}
+.wcard:active{scale:.97}
+.wcard .del{transition:rotate .25s,scale .2s,background .15s,color .15s}
+.wcard .del:hover{rotate:90deg;scale:1.2}
+.seg button{transition:background-color .2s,color .2s,scale .2s}.seg button:active{scale:.92}
+}

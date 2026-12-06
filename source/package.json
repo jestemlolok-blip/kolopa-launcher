@@ -1,0 +1,15 @@
+{
+  "name": "kolopa-launcher",
+  "version": "1.2.1",
+  "description": "KOLOPA LAUNCHER – Święta Edition (Minecraft premium + non-premium)",
+  "main": "main.js",
+  "dependencies": {
+    "adm-zip": "^0.5.14",
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5",
+    "skinview3d": "^3.0.1",
+    "tar": "^6.2.1"
+  },
+  "author": "KOLOPA"
+}

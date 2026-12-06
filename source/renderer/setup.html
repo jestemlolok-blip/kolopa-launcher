@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="setup.css">
+<title>KOLOPA LAUNCHER – instalator plików (Święta)</title>
+</head>
+<body>
+<header class="bar">
+  <img src="img/icon.png" alt="" class="ico"><b>KOLOPA <span>LAUNCHER</span></b><em id="ver">v1.0.9</em>
+  <button class="x" id="close" aria-label="Zamknij instalator">
+    <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM7 1h2v2H7zM5 3h2v2H5zM3 5h2v2H3zM1 7h2v2H1z"/></svg>
+  </button>
+</header>
+<main>
+  <aside>
+    <img src="img/icon.png" alt="" class="hero">
+    <ol class="steps">
+      <li class="on" data-s="0">Witaj</li><li data-s="1">Folder danych</li><li data-s="2">Moduły</li><li data-s="3">Instalacja</li>
+    </ol>
+  </aside>
+  <section>
+    <div class="page on" id="p0">
+      <h1>Instalator plików</h1>
+      <p>Launcher jest już zainstalowany. Teraz przygotujemy folder na gry, mody, światy i Javę. Zajmie to chwilę.</p>
+      <div class="nav"><button class="btn" data-go="1">Dalej</button></div>
+    </div>
+    <div class="page" id="p1">
+      <h1>Folder danych</h1>
+      <p>Wylosowaliśmy unikalny folder na Twoje pliki. Możesz go zmienić.</p>
+      <div class="path"><code id="root"></code><button class="btn ghost" id="pick">Zmień…</button></div>
+      <div class="nav"><button class="btn ghost" data-go="0">Wstecz</button><button class="btn" data-go="2">Dalej</button></div>
+    </div>
+    <div class="page" id="p2">
+      <h1>Moduły</h1>
+      <label class="opt"><input type="checkbox" id="java" checked><span><b>Java 21</b><small>potrzebna do Minecraft 1.20.5+ · ok. 50 MB</small></span></label>
+      <label class="opt"><input type="checkbox" id="java8"><span><b>Java 8</b><small>dla starych wersji (1.16 i niżej) · ok. 40 MB</small></span></label>
+      <label class="opt"><input type="checkbox" id="manifest" checked><span><b>Lista wersji gry</b><small>szybsze pierwsze uruchomienie</small></span></label>
+      <div class="nav"><button class="btn ghost" data-go="1">Wstecz</button><button class="btn" id="run">Instaluj</button></div>
+    </div>
+    <div class="page" id="p3">
+      <h1 id="h3">Instalowanie…</h1>
+      <p id="label" role="status" aria-live="polite">Start</p>
+      <div class="pbar"><i id="fill"></i></div>
+      <p class="sub" id="sub"></p>
+      <div class="nav"><button class="btn" id="finish" hidden>Uruchom launcher</button><button class="btn ghost" id="retry" hidden>Spróbuj ponownie</button></div>
+    </div>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
