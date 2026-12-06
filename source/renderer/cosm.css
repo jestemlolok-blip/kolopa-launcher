@@ -11,3 +11,8 @@
 .cs-pal{display:grid;grid-template-columns:repeat(8,22px);gap:4px}.cs-pal i{width:22px;height:22px;border-radius:5px;border:1px solid #fff3;cursor:pointer}
 .cs-id{font:700 30px var(--px,monospace);letter-spacing:.12em;color:var(--accent);margin:6px 0}
 .cs-msg{margin:10px 0;color:var(--mute)}.cs-box{display:flex;flex-direction:column;gap:10px;max-width:420px}
+#view-wardrobe.on{display:flex;flex-direction:column;gap:10px}
+#view-wardrobe .wardrobe{flex:1;min-height:0;height:auto}
+.wd-sw{justify-content:center;margin:0}
+#view-cos{display:none;flex:1;min-height:0;max-width:1180px;width:100%;margin:0 auto;height:auto;overflow:auto}
+#view-wardrobe.m-cos .wardrobe{display:none}#view-wardrobe.m-cos #view-cos{display:block}

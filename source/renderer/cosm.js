@@ -5,11 +5,11 @@ const sv=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch{}};
 let tab='ai',items=[],err='',sel=null,selImg=null;
 const W=10,H=16,PAL=['#000000','#ffffff','#e0204a','#ff9a1f','#ffd23f','#27e08a','#2b8bff','#9b5cff','#ff7ac8','#8b5a2b','#444444','#bbbbbb','#0b1d3a','#1c7a3a','#7a0f24','#37d6e8'];
 let grid=Array.from({length:H},()=>Array(W).fill(null)),col='#e0204a',tool='pen',mirror=false,hist=[];
-const sec=document.createElement('section');sec.className='view';sec.id='view-cos';
-document.getElementById('view-settings').after(sec);
-const pill=document.createElement('button');pill.className='pill';pill.dataset.view='cos';pill.textContent='Kosmetyki';
-document.querySelector('[data-view="wardrobe"]').after(pill);
-pill.onclick=()=>{document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p===pill));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===sec));if(!items.length)load()};
+const wv=document.getElementById('view-wardrobe');
+const sec=document.createElement('div');sec.className='glass wide';sec.id='view-cos';wv.appendChild(sec);
+const sw=document.createElement('div');sw.className='wd-sw cs-tabs';sw.innerHTML='<button class="on" data-m="skin">Skiny</button><button data-m="cos">Kosmetyki</button>';wv.prepend(sw);
+function mode(m){sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));wv.classList.toggle('m-cos',m==='cos');if(m==='cos'&&!items.length)load();else if(m==='skin')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+sw.onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m)};
 const nick=()=>st.nick||($('#nameplate')?.textContent||'').trim()||'Gracz';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function img(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return createImageBitmap(await r.blob())}
@@ -39,7 +39,7 @@ function render(){
   <button class="btn" id="csRed">Odbierz pelerynę</button><div id="csRr" class="cs-msg"></div>
   <p class="cs-msg">Twoja obecna peleryna z serwera: <button class="btn ghost" id="csMine">Sprawdź</button></p><canvas id="csM" style="width:80px;height:128px;image-rendering:pixelated;display:none"></canvas></div>`;
  }
- sec.innerHTML=`<div class="glass wide"><h2>Kosmetyki</h2><div class="cs-tabs">${T('ai','AI')}${T('cc0','CC0')}${T('make','Kreator')}${T('code','Mam kod')}</div>${body}</div>`;
+ sec.innerHTML=`<h2>Kosmetyki</h2><div class="cs-tabs">${T('ai','AI (KOLOPA)')}${T('cc0','CC0 · bez praw autorskich')}${T('make','Kreator peleryn')}${T('code','Mam kod')}</div>${body}`;
  if(selImg&&$('#csP')){face($('#csP'),selImg,1)}
  sec.querySelectorAll('canvas[data-u]').forEach(async c=>{try{face(c,await img(c.dataset.u))}catch{}});
  if(tab==='make')draw();
