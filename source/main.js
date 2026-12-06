@@ -60,7 +60,7 @@ const send = (ch, d) => win && !win.isDestroyed() && win.webContents.send(ch, d)
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1440, height: 880, minWidth: 1180, minHeight: 740, frame: false, show: false, icon: path.join(__dirname, 'renderer', 'img', 'icon.png'), backgroundColor: '#0b0816',
+    width: Math.min(1640, require('electron').screen.getPrimaryDisplay().workAreaSize.width), height: Math.min(940, require('electron').screen.getPrimaryDisplay().workAreaSize.height), minWidth: 1180, minHeight: 740, frame: false, show: false, icon: path.join(__dirname, 'renderer', 'img', 'icon.png'), backgroundColor: '#0b0816',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
